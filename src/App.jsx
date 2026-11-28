@@ -108,7 +108,7 @@ const fmtTime = (s) => {
   return h > 0 ? `${h}h ${m}m` : `${m}m`;
 };
 
-const TONE = { rose: 'text-rose-400', emerald: 'text-emerald-400', default: 'text-sky-100' };
+const TONE = { rose: 'text-[#f87171]', emerald: 'text-[#4ade80]', default: 'text-[#f5f5f3]' };
 
 const buildHeroStats = (data) => {
   if (!data) return [];
@@ -331,35 +331,27 @@ export default function OverwatchCoach() {
 
   return (
     <div className="min-h-screen w-full" style={{
-      background: 'radial-gradient(ellipse at 20% -5%, #0c2a4e 0%, #000d20 40%, #000408 100%)',
+      background: '#0e0f10',
       fontFamily: '"Barlow", system-ui, sans-serif',
-      color: '#c8e6f5',
+      color: '#f2f2f0',
     }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap');
-        .display { font-family: 'Rajdhani', 'Impact', sans-serif; letter-spacing: 0.04em; }
+        .display { font-family: 'Rajdhani', 'Arial Narrow', sans-serif; letter-spacing: 0.01em; }
         .mono { font-family: 'Fira Code', 'Menlo', monospace; }
         input, select, textarea { color-scheme: dark; }
-        ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #000d20; }
-        ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 3px; }
+        *, *::before, *::after { border-radius: 0 !important; }
+        ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #0e0f10; }
+        ::-webkit-scrollbar-thumb { background: #3a3c3e; }
       `}</style>
 
       <div className="relative max-w-5xl mx-auto px-6 py-12">
 
         {/* Header */}
-        <div className="mb-10 pb-8" style={{ borderBottom: '1px solid rgba(14,165,233,0.2)' }}>
-          <div className="flex items-baseline gap-4 mb-3">
-            <div className="display text-xs tracking-[0.35em] uppercase" style={{ color: '#38bdf8' }}>
-              Field Manual {profile && `· ${queueLabel}`}
-            </div>
-            <div className="h-px flex-1" style={{ background: 'rgba(14,165,233,0.25)' }} />
-            <div className="mono text-xs" style={{ color: '#2d5a7a' }}>v2 · all roles</div>
-          </div>
-          <h1 className="display font-bold leading-none" style={{ fontSize: 'clamp(2.8rem,7vw,4rem)', color: '#e0f2fe' }}>
-            RANKED{' '}
-            <span style={{ color: '#0ea5e9', textShadow: '0 0 30px rgba(14,165,233,0.4)' }}>COACH</span>
+        <div className="mb-10 pb-8" style={{ borderBottom: '1px solid #2a2c2e' }}>
+          <h1 className="display font-bold leading-none" style={{ fontSize: 'clamp(2.8rem,7vw,4rem)', color: '#f5f5f3' }}>
+            Ranked Coach
           </h1>
-          <p className="mt-3 text-sm max-w-2xl leading-relaxed" style={{ color: '#4d7a9a' }}>
+          <p className="mt-3 text-base max-w-2xl leading-relaxed" style={{ color: '#9a9a96' }}>
             Pulls your competitive stats across all four queues and delivers role-specific coaching tuned to your rank.
             Run locally in VSCode for full functionality.
           </p>
@@ -369,47 +361,47 @@ export default function OverwatchCoach() {
         {!profile && (
           <div className="space-y-6">
             <div>
-              <label className="display text-xs uppercase tracking-[0.3em] block mb-2" style={{ color: 'rgba(56,189,248,0.8)' }}>BattleTag</label>
+              <label className="display text-sm block mb-2" style={{ color: '#9a9a96' }}>BattleTag</label>
               <div className="flex flex-col sm:flex-row gap-3">
                 <input type="text" value={battleTag} onChange={e => setBattleTag(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && loadStats()} placeholder="YourName#1234"
                   className="mono flex-1 px-4 py-3 transition-colors"
                   style={{
-                    background: 'rgba(0,18,35,0.8)', border: '1px solid rgba(14,165,233,0.25)',
-                    color: '#e0f2fe', outline: 'none',
+                    background: '#141516', border: '1px solid #2a2c2e',
+                    color: '#f5f5f3', outline: 'none',
                   }}
-                  onFocus={e => e.target.style.borderColor = 'rgba(14,165,233,0.7)'}
-                  onBlur={e => e.target.style.borderColor = 'rgba(14,165,233,0.25)'}
+                  onFocus={e => e.target.style.borderColor = '#f99e1a'}
+                  onBlur={e => e.target.style.borderColor = '#2a2c2e'}
                   disabled={loading} />
                 <select value={platform} onChange={e => setPlatform(e.target.value)}
                   className="mono px-4 py-3 transition-colors"
                   style={{
-                    background: 'rgba(0,18,35,0.8)', border: '1px solid rgba(14,165,233,0.25)',
-                    color: '#e0f2fe', outline: 'none',
+                    background: '#141516', border: '1px solid #2a2c2e',
+                    color: '#f5f5f3', outline: 'none',
                   }}
                   disabled={loading}>
                   <option value="pc">PC</option>
                   <option value="console">Console</option>
                 </select>
                 <button onClick={loadStats} disabled={loading || !battleTag.trim()}
-                  className="display tracking-wider uppercase font-semibold px-6 py-3 transition-all flex items-center justify-center gap-2"
+                  className="display font-semibold px-6 py-3 transition-all flex items-center justify-center gap-2"
                   style={{
-                    background: loading || !battleTag.trim() ? 'rgba(14,165,233,0.1)' : '#0ea5e9',
-                    color: loading || !battleTag.trim() ? '#2d5a7a' : '#000d20',
-                    border: '1px solid rgba(14,165,233,0.4)',
+                    background: loading || !battleTag.trim() ? '#141516' : '#f99e1a',
+                    color: loading || !battleTag.trim() ? '#6b6b68' : '#0e0f10',
+                    border: '1px solid #f99e1a',
                   }}>
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                   {loading ? 'Loading' : 'Pull Stats'}
                 </button>
               </div>
-              <p className="text-xs mt-2 mono" style={{ color: '#2d5a7a' }}>
+              <p className="text-xs mt-2 mono" style={{ color: '#6b6b68' }}>
                 Career profile must be public: Overwatch → Options → Social → Career Profile Visibility.
               </p>
             </div>
 
             {error && (
               <div className="px-4 py-3 flex items-start gap-3"
-                style={{ border: '1px solid rgba(239,68,68,0.4)', background: 'rgba(239,68,68,0.08)' }}>
+                style={{ border: '1px solid #7f1d1d', background: '#1c1111' }}>
                 <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#f87171' }} />
                 <div className="text-sm" style={{ color: '#fca5a5' }}>{error}</div>
               </div>
@@ -418,28 +410,28 @@ export default function OverwatchCoach() {
             {/* Settings */}
             <div>
               <button onClick={() => setShowSettings(v => !v)}
-                className="flex items-center gap-2 text-xs mono uppercase tracking-wider transition-colors"
-                style={{ color: showSettings ? '#38bdf8' : '#2d5a7a' }}>
+                className="flex items-center gap-2 text-xs mono transition-colors"
+                style={{ color: showSettings ? '#f99e1a' : '#6b6b68' }}>
                 <Settings className="w-3.5 h-3.5" />
                 {showSettings ? 'hide settings' : 'settings'}
                 {proxyUrl && !showSettings && <span style={{ color: '#34d399' }} className="normal-case">· proxy override active</span>}
               </button>
               {showSettings && (
-                <div className="mt-3 p-4" style={{ border: '1px solid rgba(14,165,233,0.2)', background: 'rgba(0,18,35,0.5)' }}>
-                  <label className="display text-xs uppercase tracking-[0.2em] block mb-2" style={{ color: 'rgba(56,189,248,0.7)' }}>Override Proxy URL</label>
+                <div className="mt-3 p-4" style={{ border: '1px solid #2a2c2e', background: '#141516' }}>
+                  <label className="display text-sm block mb-2" style={{ color: '#9a9a96' }}>Override Proxy URL</label>
                   <div className="flex gap-2">
                     <input type="text" value={proxyDraft} onChange={e => setProxyDraft(e.target.value)}
                       placeholder="Leave blank to use default"
                       className="mono flex-1 px-3 py-2 text-sm transition-colors"
-                      style={{ background: 'rgba(0,18,35,0.8)', border: '1px solid rgba(14,165,233,0.2)', color: '#e0f2fe', outline: 'none' }} />
+                      style={{ background: '#141516', border: '1px solid #2a2c2e', color: '#f5f5f3', outline: 'none' }} />
                     <button onClick={saveProxy}
-                      className="display tracking-wider uppercase text-xs font-semibold px-4 py-2 transition-colors flex items-center gap-2"
-                      style={{ background: 'rgba(14,165,233,0.12)', border: '1px solid rgba(14,165,233,0.3)', color: '#38bdf8' }}>
+                      className="display text-xs font-semibold px-4 py-2 transition-colors flex items-center gap-2"
+                      style={{ background: '#2a2c2e', border: '1px solid #2a2c2e', color: '#f99e1a' }}>
                       {proxySaved ? <><Check className="w-3.5 h-3.5" />saved</> : 'save'}
                     </button>
                   </div>
-                  <div className="mt-3 pt-3 mono text-xs break-all" style={{ borderTop: '1px solid rgba(14,165,233,0.15)', color: '#2d5a7a' }}>
-                    <span className="uppercase tracking-wider mr-2" style={{ color: '#1e4060' }}>active base url</span>{apiBase}
+                  <div className="mt-3 pt-3 mono text-xs break-all" style={{ borderTop: '1px solid #2a2c2e', color: '#6b6b68' }}>
+                    <span className=" mr-2" style={{ color: '#555550' }}>active base url</span>{apiBase}
                   </div>
                 </div>
               )}
@@ -453,26 +445,26 @@ export default function OverwatchCoach() {
 
             {/* Profile card */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 pb-6"
-              style={{ borderBottom: '1px solid rgba(14,165,233,0.15)' }}>
+              style={{ borderBottom: '1px solid #2a2c2e' }}>
               {profile.avatar
                 ? <img src={profile.avatar} alt="" className="w-20 h-20 flex-shrink-0"
-                    style={{ border: '2px solid rgba(14,165,233,0.5)' }} />
+                    style={{ border: '2px solid #2a2c2e' }} />
                 : <div className="w-20 h-20 flex items-center justify-center flex-shrink-0"
-                    style={{ border: '2px solid rgba(14,165,233,0.5)', background: 'rgba(0,18,35,0.8)' }}>
-                    <Shield className="w-8 h-8" style={{ color: 'rgba(14,165,233,0.6)' }} />
+                    style={{ border: '2px solid #2a2c2e', background: '#141516' }}>
+                    <Shield className="w-8 h-8" style={{ color: '#6b6b68' }} />
                   </div>}
               <div className="flex-1 min-w-0">
-                <div className="display text-3xl font-bold truncate" style={{ color: '#e0f2fe' }}>{profile.username}</div>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm" style={{ color: '#4d7a9a' }}>
+                <div className="display text-3xl font-bold truncate" style={{ color: '#f5f5f3' }}>{profile.username}</div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-sm" style={{ color: '#9a9a96' }}>
                   {profile.title && <span>{profile.title}</span>}
                   {profile.endorsement?.level && <span className="mono">END {profile.endorsement.level}</span>}
-                  <span className="mono uppercase">{platform}</span>
+                  <span className="mono">{platform}</span>
                 </div>
               </div>
               <button onClick={reset} className="p-2 self-start sm:self-center transition-colors"
-                style={{ color: '#2d5a7a' }}
-                onMouseEnter={e => e.currentTarget.style.color = '#38bdf8'}
-                onMouseLeave={e => e.currentTarget.style.color = '#2d5a7a'}
+                style={{ color: '#6b6b68' }}
+                onMouseEnter={e => e.currentTarget.style.color = '#f99e1a'}
+                onMouseLeave={e => e.currentTarget.style.color = '#6b6b68'}
                 title="New search">
                 <RefreshCw className="w-5 h-5" />
               </button>
@@ -481,15 +473,15 @@ export default function OverwatchCoach() {
             {/* Hero highlights: top 3 / bottom 3 by winrate */}
             {(heroHighlights.top.length > 0 || heroHighlights.bottom.length > 0) && (
               <div className="p-5" style={{
-                background: 'rgba(0,13,28,0.7)',
-                border: '1px solid rgba(14,165,233,0.18)',
+                background: '#141516',
+                border: '1px solid #2a2c2e',
               }}>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="display text-xs uppercase tracking-[0.3em]" style={{ color: '#38bdf8' }}>
-                    {heroHighlights.allSeason ? 'All Seasons' : 'Current Season'} · Hero Winrates
+                  <div className="display text-base font-semibold" style={{ color: '#f5f5f3' }}>
+                    {heroHighlights.allSeason ? 'All seasons' : 'Current season'} — Hero winrates
                   </div>
-                  <div className="h-px flex-1" style={{ background: 'rgba(14,165,233,0.15)' }} />
-                  <div className="mono text-xs" style={{ color: '#2d5a7a' }}>
+                  <div className="h-px flex-1" style={{ background: '#2a2c2e' }} />
+                  <div className="mono text-xs" style={{ color: '#6b6b68' }}>
                     {heroHighlights.allSeason ? 'all seasons' : 'current season'}
                   </div>
                 </div>
@@ -499,27 +491,27 @@ export default function OverwatchCoach() {
                   <div>
                     <div className="flex items-center gap-2 mb-3">
                       <TrendingUp className="w-3.5 h-3.5" style={{ color: '#34d399' }} />
-                      <span className="display text-xs uppercase tracking-[0.2em]" style={{ color: '#34d399' }}>Best Heroes</span>
+                      <span className="display text-base font-semibold" style={{ color: '#f5f5f3' }}>Best heroes</span>
                     </div>
                     <div className="space-y-2">
                       {heroHighlights.top.map((h, i) => {
                         const role = HERO_ROLES[h.hero];
                         return (
                           <div key={h.hero} className="flex items-center justify-between px-3 py-2"
-                            style={{ background: 'rgba(52,211,153,0.05)', border: '1px solid rgba(52,211,153,0.15)' }}>
+                            style={{ background: '#141516', border: '1px solid #2a2c2e' }}>
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="mono text-xs w-4 text-right flex-shrink-0" style={{ color: '#2d5a7a' }}>{i + 1}</span>
+                              <span className="mono text-xs w-4 text-right flex-shrink-0" style={{ color: '#6b6b68' }}>{i + 1}</span>
                               <div className="min-w-0">
-                                <div className="display font-semibold truncate" style={{ color: '#e0f2fe', fontSize: '0.95rem' }}>
+                                <div className="display font-semibold truncate" style={{ color: '#f5f5f3', fontSize: '0.95rem' }}>
                                   {HERO_DISPLAY[h.hero] || h.hero}
                                 </div>
-                                <div className="mono text-xs" style={{ color: '#4d7a9a' }}>
+                                <div className="mono text-xs" style={{ color: '#9a9a96' }}>
                                   {role === 'damage' ? 'dps' : role ?? 'flex'}{h.pickrate != null ? ` · ${Math.round(h.pickrate)}% pick` : ''}
                                 </div>
                               </div>
                             </div>
-                            <div className="display font-bold flex-shrink-0 ml-2"
-                              style={{ color: '#34d399', fontSize: '1.1rem' }}>
+                            <div className="mono font-bold flex-shrink-0 ml-2"
+                              style={{ color: '#4ade80', fontSize: '1.1rem' }}>
                               {Math.round(h.winrate)}%
                             </div>
                           </div>
@@ -532,26 +524,26 @@ export default function OverwatchCoach() {
                   <div>
                     <div className="flex items-center gap-2 mb-3">
                       <TrendingDown className="w-3.5 h-3.5" style={{ color: '#f87171' }} />
-                      <span className="display text-xs uppercase tracking-[0.2em]" style={{ color: '#f87171' }}>Focus Areas</span>
+                      <span className="display text-base font-semibold" style={{ color: '#f5f5f3' }}>Focus areas</span>
                     </div>
                     <div className="space-y-2">
                       {heroHighlights.bottom.map((h, i) => {
                         const role = HERO_ROLES[h.hero];
                         return (
                           <div key={h.hero} className="flex items-center justify-between px-3 py-2"
-                            style={{ background: 'rgba(248,113,113,0.05)', border: '1px solid rgba(248,113,113,0.15)' }}>
+                            style={{ background: '#141516', border: '1px solid #2a2c2e' }}>
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="mono text-xs w-4 text-right flex-shrink-0" style={{ color: '#2d5a7a' }}>{i + 1}</span>
+                              <span className="mono text-xs w-4 text-right flex-shrink-0" style={{ color: '#6b6b68' }}>{i + 1}</span>
                               <div className="min-w-0">
-                                <div className="display font-semibold truncate" style={{ color: '#e0f2fe', fontSize: '0.95rem' }}>
+                                <div className="display font-semibold truncate" style={{ color: '#f5f5f3', fontSize: '0.95rem' }}>
                                   {HERO_DISPLAY[h.hero] || h.hero}
                                 </div>
-                                <div className="mono text-xs" style={{ color: '#4d7a9a' }}>
+                                <div className="mono text-xs" style={{ color: '#9a9a96' }}>
                                   {role === 'damage' ? 'dps' : role ?? 'flex'}{h.pickrate != null ? ` · ${Math.round(h.pickrate)}% pick` : ''}
                                 </div>
                               </div>
                             </div>
-                            <div className="display font-bold flex-shrink-0 ml-2"
+                            <div className="mono font-bold flex-shrink-0 ml-2"
                               style={{ color: '#f87171', fontSize: '1.1rem' }}>
                               {Math.round(h.winrate)}%
                             </div>
@@ -567,22 +559,22 @@ export default function OverwatchCoach() {
 
             {/* Queue tabs */}
             <div>
-              <div className="display text-xs uppercase tracking-[0.3em] mb-3" style={{ color: 'rgba(56,189,248,0.7)' }}>Select Queue</div>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+              <div className="display text-base font-semibold mb-3" style={{ color: '#9a9a96' }}>Queue</div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-0" style={{ border: "1px solid #2a2c2e" }}>
                 {QUEUES.map(q => {
                   const r = ranks[q.apiKey];
                   const isActive = selectedQueue === q.key;
-                  const tierColor = TIER_COLORS[r?.division?.toLowerCase?.()] || '#2d5a7a';
+                  const tierColor = TIER_COLORS[r?.division?.toLowerCase?.()] || '#6b6b68';
                   return (
                     <button key={q.key} onClick={() => { setSelectedQueue(q.key); setCoaching(null); }}
                       className="text-left px-4 py-3 transition-all"
                       style={{
-                        background: isActive ? 'rgba(14,165,233,0.1)' : 'rgba(0,18,35,0.5)',
-                        border: isActive ? '1px solid rgba(14,165,233,0.6)' : '1px solid rgba(14,165,233,0.15)',
+                        background: isActive ? '#f99e1a' : '#141516',
+                        border: '1px solid #2a2c2e',
                       }}>
-                      <div className="display text-sm uppercase tracking-wider mb-1"
-                        style={{ color: isActive ? '#38bdf8' : '#4d7a9a' }}>{q.label}</div>
-                      <div className="display text-xl font-bold uppercase" style={{ color: r ? tierColor : '#1e4060' }}>
+                      <div className="display text-sm mb-1"
+                        style={{ color: isActive ? '#0e0f10' : '#9a9a96' }}>{q.label}</div>
+                      <div className="display text-xl font-bold" style={{ color: isActive ? '#0e0f10' : (r ? tierColor : '#555550') }}>
                         {r ? `${r.division ?? '?'} ${r.tier ?? ''}`.trim() : 'Unranked'}
                       </div>
                     </button>
@@ -591,11 +583,11 @@ export default function OverwatchCoach() {
               </div>
               {selectedQueue === 'open' && openQueueError && (
                 <div className="mt-2 flex items-center gap-3 px-3 py-2"
-                  style={{ background: 'rgba(251,191,36,0.06)', border: '1px solid rgba(251,191,36,0.2)' }}>
+                  style={{ background: '#141516', border: '1px solid #2a2c2e' }}>
                   <AlertCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#fbbf24' }} />
                   <span className="text-xs mono flex-1" style={{ color: '#fbbf24' }}>{openQueueError}</span>
-                  <button onClick={retryOpenQueue} className="mono text-xs uppercase tracking-wider transition-colors"
-                    style={{ color: '#38bdf8' }}>retry</button>
+                  <button onClick={retryOpenQueue} className="mono text-xs transition-colors"
+                    style={{ color: '#f99e1a' }}>retry</button>
                 </div>
               )}
             </div>
@@ -604,11 +596,11 @@ export default function OverwatchCoach() {
             {visibleHeroStats.length > 0 ? (
               <div>
                 <div className="flex items-baseline gap-3 mb-4">
-                  <h2 className="display text-2xl font-bold" style={{ color: '#e0f2fe' }}>
+                  <h2 className="display text-2xl font-bold" style={{ color: '#f5f5f3' }}>
                     {selectedQueue === 'open' ? 'All Heroes' : `${queueLabel} Heroes`}
                   </h2>
-                  <div className="h-px flex-1" style={{ background: 'rgba(14,165,233,0.15)' }} />
-                  <span className="mono text-xs" style={{ color: '#2d5a7a' }}>{visibleHeroStats.length} played</span>
+                  <div className="h-px flex-1" style={{ background: '#2a2c2e' }} />
+                  <span className="mono text-xs" style={{ color: '#6b6b68' }}>{visibleHeroStats.length} played</span>
                 </div>
                 <div className="grid md:grid-cols-2 gap-3">
                   {visibleHeroStats.slice(0, 8).map(h => {
@@ -616,26 +608,26 @@ export default function OverwatchCoach() {
                     const cells = statsForRole(h, cellRole);
                     return (
                       <div key={h.hero} className="p-4 transition-all"
-                        style={{ background: 'rgba(0,18,35,0.55)', border: '1px solid rgba(14,165,233,0.15)' }}
-                        onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(14,165,233,0.4)'}
-                        onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(14,165,233,0.15)'}>
+                        style={{ background: '#141516', border: '1px solid #2a2c2e' }}
+                        onMouseEnter={e => e.currentTarget.style.borderColor = '#6b6b68'}
+                        onMouseLeave={e => e.currentTarget.style.borderColor = '#2a2c2e'}>
                         <div className="flex items-baseline justify-between mb-3 gap-2">
                           <div className="flex items-baseline gap-2 min-w-0">
-                            <div className="display text-xl font-semibold truncate" style={{ color: '#e0f2fe' }}>
+                            <div className="display text-xl font-semibold truncate" style={{ color: '#f5f5f3' }}>
                               {HERO_DISPLAY[h.hero] || h.hero}
                             </div>
                             {selectedQueue === 'open' && h.role !== 'unknown' && (
-                              <div className="mono text-[10px] uppercase tracking-wider" style={{ color: '#2d5a7a' }}>
+                              <div className="mono text-[10px]" style={{ color: '#6b6b68' }}>
                                 {h.role === 'damage' ? 'dps' : h.role}
                               </div>
                             )}
                           </div>
-                          <div className="mono text-xs flex-shrink-0" style={{ color: '#2d5a7a' }}>{fmtTime(h.timePlayed)}</div>
+                          <div className="mono text-xs flex-shrink-0" style={{ color: '#6b6b68' }}>{fmtTime(h.timePlayed)}</div>
                         </div>
                         <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
                           {cells.map((c, i) => (
                             <div key={i} className="flex justify-between">
-                              <span style={{ color: '#2d5a7a' }}>{c.label}</span>
+                              <span style={{ color: '#6b6b68' }}>{c.label}</span>
                               <span className={`mono ${TONE[c.tone] || TONE.default}`}>{c.val}</span>
                             </div>
                           ))}
@@ -646,7 +638,7 @@ export default function OverwatchCoach() {
                 </div>
               </div>
             ) : (
-              <div className="text-sm px-4 py-3 mono" style={{ color: '#2d5a7a', border: '1px solid rgba(14,165,233,0.12)' }}>
+              <div className="text-sm px-4 py-3 mono" style={{ color: '#6b6b68', border: '1px solid #2a2c2e' }}>
                 {selectedQueue === 'open' && openQueueError
                   ? openQueueError
                   : `No ${queueLabel} stats found — try Open Queue or a different queue.`}
@@ -654,26 +646,26 @@ export default function OverwatchCoach() {
             )}
 
             {/* Coaching */}
-            <div className="p-6" style={{ border: '1px solid rgba(14,165,233,0.25)', background: 'rgba(14,165,233,0.04)' }}>
+            <div className="p-6" style={{ border: '1px solid #2a2c2e', background: '#141516' }}>
               <div className="flex items-baseline gap-3 mb-4">
-                <Brain className="w-5 h-5" style={{ color: '#0ea5e9' }} />
-                <h2 className="display text-xl uppercase tracking-wider" style={{ color: '#e0f2fe' }}>
-                  Coaching Brief · {queueLabel}
+                <Brain className="w-5 h-5" style={{ color: '#f99e1a' }} />
+                <h2 className="display text-2xl font-bold" style={{ color: '#f5f5f3' }}>
+                  Coaching brief — {queueLabel}
                 </h2>
               </div>
               <button onClick={askCoach} disabled={coachingLoading || !visibleHeroStats.length}
-                className="mt-3 display tracking-wider uppercase font-semibold px-6 py-3 transition-all flex items-center gap-2"
+                className="mt-3 display font-semibold px-6 py-3 transition-all flex items-center gap-2"
                 style={{
-                  background: coachingLoading || !visibleHeroStats.length ? 'rgba(14,165,233,0.08)' : '#0ea5e9',
-                  color: coachingLoading || !visibleHeroStats.length ? '#2d5a7a' : '#000d20',
-                  border: '1px solid rgba(14,165,233,0.35)',
+                  background: coachingLoading || !visibleHeroStats.length ? '#141516' : '#f99e1a',
+                  color: coachingLoading || !visibleHeroStats.length ? '#6b6b68' : '#0e0f10',
+                  border: '1px solid #f99e1a',
                 }}>
                 {coachingLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 {coachingLoading ? 'Analysing' : 'Get Coaching'}
               </button>
               {coachingError && (
                 <div className="mt-3 px-4 py-3 flex items-start gap-3"
-                  style={{ border: '1px solid rgba(239,68,68,0.35)', background: 'rgba(239,68,68,0.07)' }}>
+                  style={{ border: '1px solid #7f1d1d', background: '#1c1111' }}>
                   <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#f87171' }} />
                   <div className="text-sm" style={{ color: '#fca5a5' }}>{coachingError}</div>
                 </div>
@@ -683,27 +675,27 @@ export default function OverwatchCoach() {
             {/* Coaching response */}
             {coaching && (
               <div className="space-y-7">
-                <div className="pt-6" style={{ borderTop: '2px solid rgba(14,165,233,0.35)' }}>
-                  <div className="display text-xs uppercase tracking-[0.3em] mb-2" style={{ color: 'rgba(56,189,248,0.8)' }}>
-                    Diagnosis · {queueLabel}
+                <div className="pt-6" style={{ borderTop: '2px solid #f99e1a' }}>
+                  <div className="display text-base font-semibold mb-2" style={{ color: '#9a9a96' }}>
+                    Diagnosis — {queueLabel}
                   </div>
-                  <p className="leading-relaxed" style={{ color: '#c8e6f5' }}>{coaching.diagnosis}</p>
+                  <p className="leading-relaxed" style={{ color: '#d8d8d5' }}>{coaching.diagnosis}</p>
                 </div>
                 {coaching.priorities?.length > 0 && (
                   <div>
-                    <div className="display text-xs uppercase tracking-[0.3em] mb-3" style={{ color: 'rgba(56,189,248,0.8)' }}>Priorities</div>
+                    <div className="display text-base font-semibold mb-3" style={{ color: '#9a9a96' }}>Priorities</div>
                     <div className="space-y-3">
                       {coaching.priorities.map((p, i) => (
-                        <div key={i} className="pl-4 py-1" style={{ borderLeft: '2px solid rgba(14,165,233,0.5)' }}>
+                        <div key={i} className="pl-4 py-1" style={{ borderLeft: '2px solid #f99e1a' }}>
                           <div className="flex items-baseline gap-3 mb-1">
-                            <span className="mono text-xs" style={{ color: 'rgba(56,189,248,0.6)' }}>{String(i + 1).padStart(2, '0')}</span>
-                            <div className="display text-lg font-semibold" style={{ color: '#e0f2fe' }}>{p.title}</div>
+                            <span className="mono text-xs" style={{ color: '#9a9a96' }}>{String(i + 1).padStart(2, '0')}</span>
+                            <div className="display text-lg font-semibold" style={{ color: '#f5f5f3' }}>{p.title}</div>
                           </div>
-                          <p className="text-sm leading-relaxed mb-2" style={{ color: '#7aadcc' }}>{p.why}</p>
+                          <p className="text-sm leading-relaxed mb-2" style={{ color: '#b0b0ac' }}>{p.why}</p>
                           {p.drill && (
                             <div className="text-xs px-3 py-2 leading-relaxed"
-                              style={{ color: '#7aadcc', background: 'rgba(0,18,35,0.6)', border: '1px solid rgba(14,165,233,0.15)' }}>
-                              <span className="display tracking-wider uppercase mr-2" style={{ color: 'rgba(56,189,248,0.7)' }}>Drill</span>
+                              style={{ color: '#b0b0ac', background: '#141516', border: '1px solid #2a2c2e' }}>
+                              <span className="display mr-2" style={{ color: '#9a9a96' }}>Drill</span>
                               {p.drill}
                             </div>
                           )}
@@ -714,15 +706,15 @@ export default function OverwatchCoach() {
                 )}
                 {coaching.hero_tips?.length > 0 && (
                   <div>
-                    <div className="display text-xs uppercase tracking-[0.3em] mb-3" style={{ color: 'rgba(56,189,248,0.8)' }}>Hero-Specific</div>
+                    <div className="display text-base font-semibold mb-3" style={{ color: '#9a9a96' }}>Hero-specific</div>
                     <div className="space-y-3">
                       {coaching.hero_tips.map((h, i) => (
-                        <div key={i} className="p-4" style={{ background: 'rgba(0,18,35,0.55)', border: '1px solid rgba(14,165,233,0.15)' }}>
-                          <div className="display text-lg mb-2" style={{ color: '#38bdf8' }}>{h.hero}</div>
+                        <div key={i} className="p-4" style={{ background: '#141516', border: '1px solid #2a2c2e' }}>
+                          <div className="display text-lg mb-2" style={{ color: '#f5f5f3' }}>{h.hero}</div>
                           <ul className="space-y-1.5">
                             {h.tips?.map((t, j) => (
-                              <li key={j} className="flex gap-2 text-sm leading-relaxed" style={{ color: '#7aadcc' }}>
-                                <ChevronRight className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'rgba(56,189,248,0.5)' }} />
+                              <li key={j} className="flex gap-2 text-sm leading-relaxed" style={{ color: '#b0b0ac' }}>
+                                <ChevronRight className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#9a9a96' }} />
                                 <span>{t}</span>
                               </li>
                             ))}
@@ -734,8 +726,8 @@ export default function OverwatchCoach() {
                 )}
                 {coaching.vod_focus && (
                   <div>
-                    <div className="display text-xs uppercase tracking-[0.3em] mb-2" style={{ color: 'rgba(56,189,248,0.8)' }}>VOD Review Focus</div>
-                    <p className="leading-relaxed text-sm" style={{ color: '#c8e6f5' }}>{coaching.vod_focus}</p>
+                    <div className="display text-base font-semibold mb-2" style={{ color: '#9a9a96' }}>VOD review focus</div>
+                    <p className="leading-relaxed text-sm" style={{ color: '#d8d8d5' }}>{coaching.vod_focus}</p>
                   </div>
                 )}
               </div>
@@ -744,9 +736,9 @@ export default function OverwatchCoach() {
         )}
 
         <div className="mt-16 pt-6 flex flex-wrap items-center justify-between gap-2"
-          style={{ borderTop: '1px solid rgba(14,165,233,0.1)' }}>
-          <div className="mono text-xs" style={{ color: '#1e4060' }}>data: overfast-api · coach: rules engine</div>
-          <div className="mono text-xs" style={{ color: '#1e4060' }}>not affiliated with blizzard</div>
+          style={{ borderTop: '1px solid #141516' }}>
+          <div className="mono text-xs" style={{ color: '#555550' }}>data: overfast-api · coach: rules engine</div>
+          <div className="mono text-xs" style={{ color: '#555550' }}>not affiliated with blizzard</div>
         </div>
       </div>
     </div>
