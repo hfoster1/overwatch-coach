@@ -43,8 +43,9 @@ const TIER_COLORS = {
   ultimate: '#ff8a65', champion: '#fff176',
 };
 
-const QUEUES = [
-  { key: 'tank',    label: 'Tank',       apiKey: 'tank' },
+const ROLE_COLORS = { tank: '#5b9dff', damage: '#f99e1a', support: '#3ecf8e' };
+
+const QUEUES = [   { key: 'tank',    label: 'Tank',       apiKey: 'tank' },
   { key: 'damage',  label: 'DPS',        apiKey: 'damage' },
   { key: 'support', label: 'Support',    apiKey: 'support' },
   { key: 'open',    label: 'Open Queue', apiKey: 'open' },
@@ -330,31 +331,47 @@ export default function OverwatchCoach() {
   const queueLabel = QUEUES.find(q => q.key === selectedQueue)?.label || '';
 
   return (
-    <div className="min-h-screen w-full" style={{
-      background: '#0e0f10',
+    <div className="relative min-h-screen w-full overflow-hidden" style={{
+      background:
+        'radial-gradient(1000px 520px at 85% -10%, rgba(249,158,26,0.17), transparent 60%),' +
+        'radial-gradient(820px 620px at -12% 28%, rgba(67,160,247,0.12), transparent 60%),' +
+        'radial-gradient(760px 520px at 112% 88%, rgba(249,158,26,0.08), transparent 60%),' +
+        'linear-gradient(180deg, #131518 0%, #0e0f10 42%, #0b0c0d 100%)',
       fontFamily: '"Barlow", system-ui, sans-serif',
       color: '#f2f2f0',
     }}>
+      <div className="pointer-events-none absolute inset-0" style={{
+        backgroundImage: 'repeating-linear-gradient(115deg, rgba(255,255,255,0.028) 0 1px, transparent 1px 16px)',
+      }} />
+      <div className="h-1 w-full" style={{ background: 'linear-gradient(90deg, #f99e1a, #ffcf5c 45%, #43a0f7 90%)' }} />
       <style>{`
-        .display { font-family: 'Rajdhani', 'Arial Narrow', sans-serif; letter-spacing: 0.01em; }
+        .display { font-family: 'Oswald', 'Rajdhani', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+        .kicker { font-family: 'Rajdhani', 'Arial Narrow', sans-serif; letter-spacing: 0.3em; text-transform: uppercase; }
         .mono { font-family: 'Fira Code', 'Menlo', monospace; }
         input, select, textarea { color-scheme: dark; }
-        *, *::before, *::after { border-radius: 0 !important; }
         ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #0e0f10; }
         ::-webkit-scrollbar-thumb { background: #3a3c3e; }
+        .hero-card { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+        .hero-card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+        .wrbar { height: 6px; border-radius: 999px; background: #26282b; overflow: hidden; }
+        .wrbar > span { display: block; height: 100%; border-radius: 999px; }
+        @keyframes pulseGlow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+        .title-glow { animation: pulseGlow 5s ease-in-out infinite; }
       `}</style>
 
-      <div className="relative max-w-5xl mx-auto px-6 py-12">
+      <div className="relative max-w-5xl mx-auto px-6 py-12" style={{ zIndex: 1 }}>
 
         {/* Header */}
-        <div className="mb-10 pb-8" style={{ borderBottom: '1px solid #2a2c2e' }}>
-          <h1 className="display font-bold leading-none" style={{ fontSize: 'clamp(2.8rem,7vw,4rem)', color: '#f5f5f3' }}>
-            Ranked Coach
+        <div className="mb-10 pb-8">
+          <div className="kicker text-xs mb-3" style={{ color: '#f99e1a' }}>Overwatch 2 · Competitive coaching</div>
+          <h1 className="display font-bold leading-none" style={{ fontSize: 'clamp(3rem,8vw,4.6rem)', color: '#f5f5f3', textShadow: '0 0 42px rgba(249,158,26,0.35)' }}>
+            Ranked <span style={{ color: '#f99e1a' }}>Coach</span>
           </h1>
-          <p className="mt-3 text-base max-w-2xl leading-relaxed" style={{ color: '#9a9a96' }}>
+          <p className="mt-4 text-base max-w-2xl leading-relaxed" style={{ color: '#b9b9b4' }}>
             Pulls your competitive stats across all four queues and delivers role-specific coaching tuned to your rank.
             Run locally in VSCode for full functionality.
           </p>
+          <div className="mt-6 h-1 w-28 title-glow" style={{ background: 'linear-gradient(90deg, #f99e1a, #ffcf5c)', borderRadius: 999 }} />
         </div>
 
         {/* Lookup */}
@@ -368,7 +385,7 @@ export default function OverwatchCoach() {
                   className="mono flex-1 px-4 py-3 transition-colors"
                   style={{
                     background: '#141516', border: '1px solid #2a2c2e',
-                    color: '#f5f5f3', outline: 'none',
+                    color: '#f5f5f3', outline: 'none', borderRadius: 10,
                   }}
                   onFocus={e => e.target.style.borderColor = '#f99e1a'}
                   onBlur={e => e.target.style.borderColor = '#2a2c2e'}
@@ -377,7 +394,7 @@ export default function OverwatchCoach() {
                   className="mono px-4 py-3 transition-colors"
                   style={{
                     background: '#141516', border: '1px solid #2a2c2e',
-                    color: '#f5f5f3', outline: 'none',
+                    color: '#f5f5f3', outline: 'none', borderRadius: 10,
                   }}
                   disabled={loading}>
                   <option value="pc">PC</option>
@@ -386,9 +403,10 @@ export default function OverwatchCoach() {
                 <button onClick={loadStats} disabled={loading || !battleTag.trim()}
                   className="display font-semibold px-6 py-3 transition-all flex items-center justify-center gap-2"
                   style={{
-                    background: loading || !battleTag.trim() ? '#141516' : '#f99e1a',
+                    background: loading || !battleTag.trim() ? '#141516' : 'linear-gradient(135deg, #ffb03a, #f99e1a 55%, #e8890c)',
                     color: loading || !battleTag.trim() ? '#6b6b68' : '#0e0f10',
-                    border: '1px solid #f99e1a',
+                    border: '1px solid #f99e1a', borderRadius: 10,
+                    boxShadow: loading || !battleTag.trim() ? 'none' : '0 8px 24px rgba(249,158,26,0.35)',
                   }}>
                   {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                   {loading ? 'Loading' : 'Pull Stats'}
@@ -401,7 +419,7 @@ export default function OverwatchCoach() {
 
             {error && (
               <div className="px-4 py-3 flex items-start gap-3"
-                style={{ border: '1px solid #7f1d1d', background: '#1c1111' }}>
+                style={{ border: '1px solid #7f1d1d', background: '#1c1111', borderRadius: 10 }}>
                 <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#f87171' }} />
                 <div className="text-sm" style={{ color: '#fca5a5' }}>{error}</div>
               </div>
@@ -417,7 +435,7 @@ export default function OverwatchCoach() {
                 {proxyUrl && !showSettings && <span style={{ color: '#34d399' }} className="normal-case">· proxy override active</span>}
               </button>
               {showSettings && (
-                <div className="mt-3 p-4" style={{ border: '1px solid #2a2c2e', background: '#141516' }}>
+                <div className="mt-3 p-4" style={{ border: '1px solid #2a2c2e', background: '#141516', borderRadius: 12 }}>
                   <label className="display text-sm block mb-2" style={{ color: '#9a9a96' }}>Override Proxy URL</label>
                   <div className="flex gap-2">
                     <input type="text" value={proxyDraft} onChange={e => setProxyDraft(e.target.value)}
@@ -444,13 +462,17 @@ export default function OverwatchCoach() {
           <div className="space-y-8">
 
             {/* Profile card */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 pb-6"
-              style={{ borderBottom: '1px solid #2a2c2e' }}>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-5"
+              style={{
+                background: 'linear-gradient(135deg, #1b1d22, #141518)',
+                border: '1px solid #2a2c2e', borderRadius: 16,
+                boxShadow: '0 12px 32px rgba(0,0,0,0.35)',
+              }}>
               {profile.avatar
                 ? <img src={profile.avatar} alt="" className="w-20 h-20 flex-shrink-0"
-                    style={{ border: '2px solid #2a2c2e' }} />
+                    style={{ border: '2px solid #f99e1a', borderRadius: 12, boxShadow: '0 0 0 4px rgba(249,158,26,0.15), 0 0 24px rgba(249,158,26,0.28)' }} />
                 : <div className="w-20 h-20 flex items-center justify-center flex-shrink-0"
-                    style={{ border: '2px solid #2a2c2e', background: '#141516' }}>
+                    style={{ border: '2px solid #f99e1a', background: '#141516', borderRadius: 12, boxShadow: '0 0 0 4px rgba(249,158,26,0.15), 0 0 24px rgba(249,158,26,0.28)' }}>
                     <Shield className="w-8 h-8" style={{ color: '#6b6b68' }} />
                   </div>}
               <div className="flex-1 min-w-0">
@@ -473,8 +495,9 @@ export default function OverwatchCoach() {
             {/* Hero highlights: top 3 / bottom 3 by winrate */}
             {(heroHighlights.top.length > 0 || heroHighlights.bottom.length > 0) && (
               <div className="p-5" style={{
-                background: '#141516',
-                border: '1px solid #2a2c2e',
+                background: 'linear-gradient(135deg, rgba(249,158,26,0.09), #141516 45%)',
+                border: '1px solid #2a2c2e', borderRadius: 16,
+                boxShadow: '0 12px 32px rgba(0,0,0,0.3)',
               }}>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="display text-base font-semibold" style={{ color: '#f5f5f3' }}>
@@ -497,23 +520,26 @@ export default function OverwatchCoach() {
                       {heroHighlights.top.map((h, i) => {
                         const role = HERO_ROLES[h.hero];
                         return (
-                          <div key={h.hero} className="flex items-center justify-between px-3 py-2"
-                            style={{ background: '#141516', border: '1px solid #2a2c2e' }}>
-                            <div className="flex items-center gap-3 min-w-0">
-                              <span className="mono text-xs w-4 text-right flex-shrink-0" style={{ color: '#6b6b68' }}>{i + 1}</span>
-                              <div className="min-w-0">
-                                <div className="display font-semibold truncate" style={{ color: '#f5f5f3', fontSize: '0.95rem' }}>
-                                  {HERO_DISPLAY[h.hero] || h.hero}
-                                </div>
-                                <div className="mono text-xs" style={{ color: '#9a9a96' }}>
-                                  {role === 'damage' ? 'dps' : role ?? 'flex'}{h.pickrate != null ? ` · ${Math.round(h.pickrate)}% pick` : ''}
+                          <div key={h.hero} className="px-3 py-2.5"
+                            style={{ background: 'linear-gradient(135deg, rgba(74,222,128,0.10), #17181b)', border: '1px solid #2a2c2e', borderRadius: 10 }}>
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span className="display font-bold flex-shrink-0" style={{ color: '#f99e1a', fontSize: '1.15rem' }}>{String(i + 1).padStart(2, '0')}</span>
+                                <div className="min-w-0">
+                                  <div className="display font-semibold truncate" style={{ color: '#f5f5f3', fontSize: '0.95rem' }}>
+                                    {HERO_DISPLAY[h.hero] || h.hero}
+                                  </div>
+                                  <div className="mono text-xs" style={{ color: '#9a9a96' }}>
+                                    {role === 'damage' ? 'dps' : role ?? 'flex'}{h.pickrate != null ? ` · ${Math.round(h.pickrate)}% pick` : ''}
+                                  </div>
                                 </div>
                               </div>
+                              <div className="mono font-bold flex-shrink-0 ml-2"
+                                style={{ color: '#4ade80', fontSize: '1.1rem' }}>
+                                {Math.round(h.winrate)}%
+                              </div>
                             </div>
-                            <div className="mono font-bold flex-shrink-0 ml-2"
-                              style={{ color: '#4ade80', fontSize: '1.1rem' }}>
-                              {Math.round(h.winrate)}%
-                            </div>
+                            <div className="wrbar mt-2"><span style={{ width: `${Math.round(h.winrate)}%`, background: 'linear-gradient(90deg, #34d399, #4ade80)' }} /></div>
                           </div>
                         );
                       })}
@@ -530,23 +556,26 @@ export default function OverwatchCoach() {
                       {heroHighlights.bottom.map((h, i) => {
                         const role = HERO_ROLES[h.hero];
                         return (
-                          <div key={h.hero} className="flex items-center justify-between px-3 py-2"
-                            style={{ background: '#141516', border: '1px solid #2a2c2e' }}>
-                            <div className="flex items-center gap-3 min-w-0">
-                              <span className="mono text-xs w-4 text-right flex-shrink-0" style={{ color: '#6b6b68' }}>{i + 1}</span>
-                              <div className="min-w-0">
-                                <div className="display font-semibold truncate" style={{ color: '#f5f5f3', fontSize: '0.95rem' }}>
-                                  {HERO_DISPLAY[h.hero] || h.hero}
-                                </div>
-                                <div className="mono text-xs" style={{ color: '#9a9a96' }}>
-                                  {role === 'damage' ? 'dps' : role ?? 'flex'}{h.pickrate != null ? ` · ${Math.round(h.pickrate)}% pick` : ''}
+                          <div key={h.hero} className="px-3 py-2.5"
+                            style={{ background: 'linear-gradient(135deg, rgba(248,113,113,0.10), #17181b)', border: '1px solid #2a2c2e', borderRadius: 10 }}>
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span className="display font-bold flex-shrink-0" style={{ color: '#f99e1a', fontSize: '1.15rem' }}>{String(i + 1).padStart(2, '0')}</span>
+                                <div className="min-w-0">
+                                  <div className="display font-semibold truncate" style={{ color: '#f5f5f3', fontSize: '0.95rem' }}>
+                                    {HERO_DISPLAY[h.hero] || h.hero}
+                                  </div>
+                                  <div className="mono text-xs" style={{ color: '#9a9a96' }}>
+                                    {role === 'damage' ? 'dps' : role ?? 'flex'}{h.pickrate != null ? ` · ${Math.round(h.pickrate)}% pick` : ''}
+                                  </div>
                                 </div>
                               </div>
+                              <div className="mono font-bold flex-shrink-0 ml-2"
+                                style={{ color: '#f87171', fontSize: '1.1rem' }}>
+                                {Math.round(h.winrate)}%
+                              </div>
                             </div>
-                            <div className="mono font-bold flex-shrink-0 ml-2"
-                              style={{ color: '#f87171', fontSize: '1.1rem' }}>
-                              {Math.round(h.winrate)}%
-                            </div>
+                            <div className="wrbar mt-2"><span style={{ width: `${Math.round(h.winrate)}%`, background: 'linear-gradient(90deg, #f87171, #ef4444)' }} /></div>
                           </div>
                         );
                       })}
@@ -560,7 +589,7 @@ export default function OverwatchCoach() {
             {/* Queue tabs */}
             <div>
               <div className="display text-base font-semibold mb-3" style={{ color: '#9a9a96' }}>Queue</div>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-0" style={{ border: "1px solid #2a2c2e" }}>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
                 {QUEUES.map(q => {
                   const r = ranks[q.apiKey];
                   const isActive = selectedQueue === q.key;
@@ -569,8 +598,10 @@ export default function OverwatchCoach() {
                     <button key={q.key} onClick={() => { setSelectedQueue(q.key); setCoaching(null); }}
                       className="text-left px-4 py-3 transition-all"
                       style={{
-                        background: isActive ? '#f99e1a' : '#141516',
-                        border: '1px solid #2a2c2e',
+                        background: isActive ? 'linear-gradient(135deg, #ffb03a, #f99e1a 55%, #e8890c)' : '#151619',
+                        border: isActive ? '1px solid #f99e1a' : '1px solid #2a2c2e',
+                        borderRadius: 12,
+                        boxShadow: isActive ? '0 8px 24px rgba(249,158,26,0.35)' : 'none',
                       }}>
                       <div className="display text-sm mb-1"
                         style={{ color: isActive ? '#0e0f10' : '#9a9a96' }}>{q.label}</div>
@@ -583,7 +614,7 @@ export default function OverwatchCoach() {
               </div>
               {selectedQueue === 'open' && openQueueError && (
                 <div className="mt-2 flex items-center gap-3 px-3 py-2"
-                  style={{ background: '#141516', border: '1px solid #2a2c2e' }}>
+                  style={{ background: '#141516', border: '1px solid #2a2c2e', borderRadius: 12 }}>
                   <AlertCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#fbbf24' }} />
                   <span className="text-xs mono flex-1" style={{ color: '#fbbf24' }}>{openQueueError}</span>
                   <button onClick={retryOpenQueue} className="mono text-xs transition-colors"
@@ -605,11 +636,16 @@ export default function OverwatchCoach() {
                 <div className="grid md:grid-cols-2 gap-3">
                   {visibleHeroStats.slice(0, 8).map(h => {
                     const cellRole = selectedQueue === 'open' ? h.role : selectedQueue;
+                    const roleColor = ROLE_COLORS[selectedQueue === 'open' ? h.role : selectedQueue] || '#6b6b68';
                     const cells = statsForRole(h, cellRole);
                     return (
-                      <div key={h.hero} className="p-4 transition-all"
-                        style={{ background: '#141516', border: '1px solid #2a2c2e' }}
-                        onMouseEnter={e => e.currentTarget.style.borderColor = '#6b6b68'}
+                      <div key={h.hero} className="hero-card p-4"
+                        style={{
+                          background: 'linear-gradient(180deg, #1a1c20, #141516)',
+                          border: '1px solid #2a2c2e', borderLeft: `3px solid ${roleColor}`,
+                          borderRadius: 12,
+                        }}
+                        onMouseEnter={e => e.currentTarget.style.borderColor = '#4a4d52'}
                         onMouseLeave={e => e.currentTarget.style.borderColor = '#2a2c2e'}>
                         <div className="flex items-baseline justify-between mb-3 gap-2">
                           <div className="flex items-baseline gap-2 min-w-0">
@@ -632,6 +668,15 @@ export default function OverwatchCoach() {
                             </div>
                           ))}
                         </div>
+                        {h.winrate != null && (
+                          <div className="mt-3">
+                            <div className="flex justify-between mono text-[10px] mb-1" style={{ color: '#6b6b68' }}>
+                              <span>Winrate</span>
+                              <span style={{ color: h.winrate >= 0.5 ? '#4ade80' : '#f87171' }}>{Math.round(h.winrate * 100)}%</span>
+                            </div>
+                            <div className="wrbar"><span style={{ width: `${Math.round(h.winrate * 100)}%`, background: h.winrate >= 0.5 ? 'linear-gradient(90deg, #34d399, #4ade80)' : 'linear-gradient(90deg, #f87171, #fb923c)' }} /></div>
+                          </div>
+                        )}
                       </div>
                     );
                   })}
@@ -646,7 +691,11 @@ export default function OverwatchCoach() {
             )}
 
             {/* Coaching */}
-            <div className="p-6" style={{ border: '1px solid #2a2c2e', background: '#141516' }}>
+            <div className="p-6" style={{
+              border: '1px solid rgba(249,158,26,0.4)', borderRadius: 16,
+              background: 'linear-gradient(135deg, rgba(249,158,26,0.10), #141516 50%)',
+              boxShadow: '0 12px 32px rgba(0,0,0,0.3)',
+            }}>
               <div className="flex items-baseline gap-3 mb-4">
                 <Brain className="w-5 h-5" style={{ color: '#f99e1a' }} />
                 <h2 className="display text-2xl font-bold" style={{ color: '#f5f5f3' }}>
@@ -656,16 +705,17 @@ export default function OverwatchCoach() {
               <button onClick={askCoach} disabled={coachingLoading || !visibleHeroStats.length}
                 className="mt-3 display font-semibold px-6 py-3 transition-all flex items-center gap-2"
                 style={{
-                  background: coachingLoading || !visibleHeroStats.length ? '#141516' : '#f99e1a',
+                  background: coachingLoading || !visibleHeroStats.length ? '#141516' : 'linear-gradient(135deg, #ffb03a, #f99e1a 55%, #e8890c)',
                   color: coachingLoading || !visibleHeroStats.length ? '#6b6b68' : '#0e0f10',
-                  border: '1px solid #f99e1a',
+                  border: '1px solid #f99e1a', borderRadius: 10,
+                  boxShadow: coachingLoading || !visibleHeroStats.length ? 'none' : '0 8px 24px rgba(249,158,26,0.35)',
                 }}>
                 {coachingLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                 {coachingLoading ? 'Analysing' : 'Get Coaching'}
               </button>
               {coachingError && (
                 <div className="mt-3 px-4 py-3 flex items-start gap-3"
-                  style={{ border: '1px solid #7f1d1d', background: '#1c1111' }}>
+                  style={{ border: '1px solid #7f1d1d', background: '#1c1111', borderRadius: 10 }}>
                   <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: '#f87171' }} />
                   <div className="text-sm" style={{ color: '#fca5a5' }}>{coachingError}</div>
                 </div>
@@ -675,7 +725,8 @@ export default function OverwatchCoach() {
             {/* Coaching response */}
             {coaching && (
               <div className="space-y-7">
-                <div className="pt-6" style={{ borderTop: '2px solid #f99e1a' }}>
+                <div className="pt-6">
+                  <div className="h-1 w-24 mb-5" style={{ background: 'linear-gradient(90deg, #f99e1a, #ffcf5c)', borderRadius: 999 }} />
                   <div className="display text-base font-semibold mb-2" style={{ color: '#9a9a96' }}>
                     Diagnosis — {queueLabel}
                   </div>
@@ -688,13 +739,13 @@ export default function OverwatchCoach() {
                       {coaching.priorities.map((p, i) => (
                         <div key={i} className="pl-4 py-1" style={{ borderLeft: '2px solid #f99e1a' }}>
                           <div className="flex items-baseline gap-3 mb-1">
-                            <span className="mono text-xs" style={{ color: '#9a9a96' }}>{String(i + 1).padStart(2, '0')}</span>
+                            <span className="display font-bold" style={{ color: '#f99e1a', fontSize: '1.4rem', lineHeight: 1 }}>{String(i + 1).padStart(2, '0')}</span>
                             <div className="display text-lg font-semibold" style={{ color: '#f5f5f3' }}>{p.title}</div>
                           </div>
                           <p className="text-sm leading-relaxed mb-2" style={{ color: '#b0b0ac' }}>{p.why}</p>
                           {p.drill && (
                             <div className="text-xs px-3 py-2 leading-relaxed"
-                              style={{ color: '#b0b0ac', background: '#141516', border: '1px solid #2a2c2e' }}>
+                              style={{ color: '#b0b0ac', background: '#141516', border: '1px solid #2a2c2e', borderRadius: 8 }}>
                               <span className="display mr-2" style={{ color: '#9a9a96' }}>Drill</span>
                               {p.drill}
                             </div>
@@ -709,7 +760,7 @@ export default function OverwatchCoach() {
                     <div className="display text-base font-semibold mb-3" style={{ color: '#9a9a96' }}>Hero-specific</div>
                     <div className="space-y-3">
                       {coaching.hero_tips.map((h, i) => (
-                        <div key={i} className="p-4" style={{ background: '#141516', border: '1px solid #2a2c2e' }}>
+                        <div key={i} className="p-4" style={{ background: '#141516', border: '1px solid #2a2c2e', borderRadius: 12 }}>
                           <div className="display text-lg mb-2" style={{ color: '#f5f5f3' }}>{h.hero}</div>
                           <ul className="space-y-1.5">
                             {h.tips?.map((t, j) => (
